@@ -4,6 +4,15 @@ import ContactNote from '../../components/ContactNote.astro';
 
 const accessories = [
   {
+    id: 'stand',
+    name: 'P1150D Stand',
+    image: '/images/p1150d-stand.webp',
+    alt: 'P1150D mounted on its stand, tilted toward the user',
+    price: '$49',
+    items: ['Tilts the P1150D display and control knob toward you on the bench.', 'Includes mounting screw and washer'],
+    notes: ['Want to 3D print it yourself? Get the STL file from the <a href="/p1150/downloads#stand">Downloads page</a>.'],
+  },
+  {
     name: 'Auxiliary Ports BNC Interposer',
     image: '/images/accessories/bnc-interposer.jpg',
     alt: 'P1150 sitting on the BNC interposer board with three BNC connectors',
@@ -39,7 +48,7 @@ const accessories = [
 ];
 ---
 
-<Base title="P1150 Accessories: BNC Interposer, Probes & AUX Harness" description="Accessories for the P1150 power profiler: an auxiliary ports BNC interposer, additional current probes and a locking AUX wire harness.">
+<Base title="P1150 Accessories: P1150D Stand, BNC Interposer & Probes" description="Accessories for the P1150 power profiler: a P1150D stand, an auxiliary ports BNC interposer, additional current probes and a locking AUX wire harness.">
   <section class="page-head">
     <div class="container">
       <h1>P1150 Accessories</h1>
@@ -49,18 +58,21 @@ const accessories = [
   <section class="section">
     <div class="container">
       <ContactNote />
+      <p class="ship-note">
+        <strong>Shipping &amp; handling:</strong> approximately $30 CAN to Canada and the US. Other zones, please inquire.
+      </p>
       <div class="list">
         {accessories.map((a) => (
-          <article class="item">
+          <article class="item" id={a.id}>
             <div class="img"><img src={a.image} alt={a.alt} loading="lazy" /></div>
             <div class="body">
               <h2>{a.name}</h2>
-              <div class="price">{a.price} <span>plus applicable taxes and shipping &amp; handling</span></div>
+              <div class="price">{a.price} <span>CAN plus applicable taxes and shipping &amp; handling</span></div>
               <ul>{a.items.map((i) => <li>{i}</li>)}</ul>
               {a.notes.length > 0 && (
                 <div class="notes">
                   <strong>Note:</strong>
-                  <ul>{a.notes.map((n) => <li>{n}</li>)}</ul>
+                  <ul>{a.notes.map((n) => <li set:html={n} />)}</ul>
                 </div>
               )}
             </div>
@@ -72,6 +84,7 @@ const accessories = [
 </Base>
 
 <style>
+  .ship-note { color: var(--c-muted); margin: 0 0 24px; }
   .list { display: grid; gap: 28px; }
   .item {
     display: grid;

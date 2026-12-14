@@ -7,7 +7,7 @@ const cliVer = cliVersion.replaceAll('.', '_');
 const cliBase = `https://storage.googleapis.com/pub_p1150/cli_${cliVer}`;
 ---
 
-<Base title="P1150 Downloads: Web App, CLI & Python Driver" description="Download the P1150 power profiler Web App, the command line (CLI) client for Windows and Linux, and the Python driver with MCP agent for test automation.">
+<Base title="P1150 Downloads: Web App, CLI & Python Driver" description="Download the P1150 power profiler Web App, the command line (CLI) client for Windows and Linux, the Python driver with MCP agent, and a 3D printable P1150D stand.">
   <section class="page-head">
     <div class="container">
       <h1>P1150 Downloads</h1>
@@ -48,6 +48,28 @@ const cliBase = `https://storage.googleapis.com/pub_p1150/cli_${cliVer}`;
           <a class="btn btn--ghost" href="https://github.com/sistemicorp/P1150">github.com/sistemicorp/P1150</a>
         </article>
       </div>
+
+      <article class="stand" id="stand">
+        <div class="stand-imgs">
+          <img src="/images/p1150d-stand.webp" alt="P1150D mounted on the 3D printed stand, tilted toward the user" width="1200" height="800" loading="lazy" />
+          <img src="/images/p1150d-stand-only.webp" alt="The 3D printed P1150D stand on its own, showing the screw mounts" width="681" height="454" loading="lazy" />
+        </div>
+        <div>
+          <h2>P1150D Stand <span class="ver">3D print</span></h2>
+          <p>Print your own stand for the P1150D. It tilts the display and control knob toward you on the bench.</p>
+          <h3>Mounting</h3>
+          <p>
+            To mount the unit you'll need an M2.5 × 20 socket head screw and an M2.5 washer (5 mm OD × 0.5 mm).
+          </p>
+          <div class="btn-row">
+            <a class="btn" href="/models/P1150D-Stand.stl" download>Download STL</a>
+          </div>
+          <p class="muted buy-note">
+            Don't have a 3D printer? The stand can be bought as an <a href="/p1150/accessories#stand">accessory</a>,
+            mounting screw and washer included.
+          </p>
+        </div>
+      </article>
     </div>
   </section>
 </Base>
@@ -78,6 +100,21 @@ const cliBase = `https://storage.googleapis.com/pub_p1150/cli_${cliVer}`;
     padding: 3px 10px;
     border-radius: 999px;
     margin-bottom: 10px;
+  }
+  .stand {
+    display: grid;
+    gap: 24px;
+    margin-top: 28px;
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius);
+    padding: 24px;
+  }
+  .stand-imgs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; align-self: center; }
+  .stand-imgs img { width: 100%; border-radius: 8px; background: var(--c-bg-alt); }
+  .buy-note { margin: 1.2em 0 0; }
+  .stand h3 { font-size: 1.05rem; margin-bottom: 0.3em; }
+  @media (min-width: 760px) {
+    .stand { grid-template-columns: 3fr 2fr; align-items: center; }
   }
   .ver { font-size: 0.9rem; font-weight: 400; color: var(--c-muted); }
   .muted { color: var(--c-muted); font-size: 0.95rem; }
