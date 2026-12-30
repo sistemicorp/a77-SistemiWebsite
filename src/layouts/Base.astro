@@ -31,6 +31,12 @@ const organization = {
   logo: 'https://www.sistemi.ca/favicon.png',
   email: 'info@sistemi.ca',
   sameAs: ['https://github.com/sistemicorp'],
+  // Link to the policy page: Google's return categories can't express "defects only".
+  hasMerchantReturnPolicy: {
+    '@type': 'MerchantReturnPolicy',
+    '@id': 'https://www.sistemi.ca/returns/#policy',
+    merchantReturnLink: 'https://www.sistemi.ca/returns/',
+  },
 };
 const structuredData = [organization, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])];
 ---

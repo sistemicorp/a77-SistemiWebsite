@@ -24,10 +24,12 @@ npm run preview  # serves dist/ at http://localhost:4321
 |---|---|
 | Home page | `src/pages/index.astro` |
 | P1150 pages | `src/pages/p1150/` (`index.astro`, `downloads.astro`, `videos.astro`, `faq.md`, `accessories.astro`) |
+| Return policy | `src/pages/returns.md` |
 | Team | `src/pages/team.astro` (edit the `team` list at the top) |
 | Header / nav, footer | `src/components/Header.astro`, `src/components/Footer.astro` |
 | Shopify Buy Button | `src/components/ShopifyCollection.astro` |
 | Colours, fonts, shared styles | `src/styles/global.css` |
+| Redirects for old URLs | `public/_redirects` |
 | Images, PDFs, favicon | `public/` (served as-is, e.g. `public/docs/x.pdf` → `/docs/x.pdf`) |
 
 Common edits:

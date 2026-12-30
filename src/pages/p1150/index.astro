@@ -32,6 +32,12 @@ const seoDescription =
   'P1150 and P1150D: power supply and source measurement unit (SMU) for embedded developers. Current measurement from 1µA to 3.2A and battery charging tests.';
 
 const site = 'https://www.sistemi.ca';
+// Keep in step with the `shipping` text above.
+const shippingDetails = {
+  '@type': 'OfferShippingDetails',
+  shippingRate: { '@type': 'MonetaryAmount', value: '30.00', currency: 'CAD' },
+  shippingDestination: ['CA', 'US'].map((addressCountry) => ({ '@type': 'DefinedRegion', addressCountry })),
+};
 const productLd = (name: string, sku: string, price: string, image: string, description: string) => ({
   '@context': 'https://schema.org',
   '@type': 'Product',
@@ -51,6 +57,8 @@ const productLd = (name: string, sku: string, price: string, image: string, desc
     availability: 'https://schema.org/InStock',
     itemCondition: 'https://schema.org/NewCondition',
     seller: { '@id': `${site}/#org` },
+    shippingDetails,
+    hasMerchantReturnPolicy: { '@id': `${site}/returns/#policy` },
   },
 });
 const jsonLd = [
@@ -181,7 +189,7 @@ const features = [
           </article>
         ))}
       </div>
-      <p class="ship-note">{shipping}</p>
+      <p class="ship-note">{shipping}. <a href="/returns/">Return policy</a></p>
 
       <h2 class="features-title">Key features</h2>
       <div class="features">
