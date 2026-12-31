@@ -2,12 +2,12 @@
 import Base from '../../layouts/Base.astro';
 import ContactNote from '../../components/ContactNote.astro';
 
-const cliVersion = '0.10.41';
+const cliVersion = '0.16.0';
 const cliVer = cliVersion.replaceAll('.', '_');
 const cliBase = `https://storage.googleapis.com/pub_p1150/cli_${cliVer}`;
 ---
 
-<Base title="P1150 Downloads: Web App, CLI & Python Driver" description="Download the P1150 power profiler Web App, the command line (CLI) client for Windows and Linux, the Python driver with MCP agent, and a 3D printable P1150D stand.">
+<Base title="P1150 Downloads: Web App, CLI & Python Driver" description="Download the P1150 power profiler Web App, the command line (CLI) client for Windows, macOS and Linux, the Python driver with MCP agent, and a 3D printable P1150D stand.">
   <section class="page-head">
     <div class="container">
       <h1>P1150 Downloads</h1>
@@ -36,8 +36,9 @@ const cliBase = `https://storage.googleapis.com/pub_p1150/cli_${cliVer}`;
           </p>
           <p class="muted">Use argument <code>--help</code> for CLI usage.</p>
           <div class="btn-row">
-            <a class="btn" href={`${cliBase}/pxxxx_cli_winx86_${cliVer}.exe`}>Windows</a>
-            <a class="btn" href={`${cliBase}/pxxxx_cli_linux_${cliVer}`}>Ubuntu/Linux</a>
+            <a class="btn" href={`${cliBase}/pxxxx_cli_winx86_${cliVer}.zip`}>Windows</a>
+            <a class="btn" href={`${cliBase}/pxxxx_cli_macos_${cliVer}.zip`}>macOS</a>
+            <a class="btn" href={`${cliBase}/pxxxx_cli_linux_${cliVer}.zip`}>Ubuntu/Linux</a>
           </div>
         </article>
 
